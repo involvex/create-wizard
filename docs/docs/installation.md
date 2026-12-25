@@ -1,4 +1,4 @@
-<!-- @format -->
+{/* @format */}
 
 # Installation Guide for @involvex/create-wizard
 

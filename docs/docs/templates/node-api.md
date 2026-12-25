@@ -4,7 +4,7 @@ title: Node.js API Template
 sidebar_label: Node.js API
 ---
 
-<!-- @format -->
+{/* @format */}
 
 This template provides a basic Node.js API project setup using Express.js.
 

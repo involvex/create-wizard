@@ -4,7 +4,7 @@ title: Creating Custom Templates
 sidebar_label: Custom Templates
 ---
 
-<!-- @format -->
+{/* @format */}
 
 This guide explains how to create your own custom templates for `@involvex/create-wizard` using the `npm run template:create` command.
 

@@ -2,7 +2,7 @@
 title: Markdown page example
 ---
 
-<!-- @format -->
+{/* @format */}
 
 # Markdown page example
 

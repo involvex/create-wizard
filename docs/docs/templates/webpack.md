@@ -4,7 +4,7 @@ title: Webpack Template
 sidebar_label: Webpack
 ---
 
-<!-- @format -->
+{/* @format */}
 
 This template provides a basic project setup using Webpack.
 

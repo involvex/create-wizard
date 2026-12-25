@@ -1,4 +1,4 @@
-<!-- @format -->
+{/* @format */}
 
 # Contributing to @involvex/create-wizard
 

@@ -1,4 +1,4 @@
-<!-- @format -->
+{/* @format */}
 
 # Supporting the Project
 

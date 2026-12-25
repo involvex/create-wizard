@@ -4,7 +4,7 @@ title: Vue.js Template
 sidebar_label: Vue.js
 ---
 
-<!-- @format -->
+{/* @format */}
 
 This template provides a basic Vue.js application setup using Vite.
 

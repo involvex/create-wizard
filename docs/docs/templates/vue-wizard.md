@@ -4,7 +4,7 @@ title: Vue Wizard Template
 sidebar_label: Vue Wizard
 ---
 
-<!-- @format -->
+{/* @format */}
 
 This template provides a comprehensive setup for a modern Vue.js project, designed to get you up and running with a full-featured development environment and best practices out of the box.
 

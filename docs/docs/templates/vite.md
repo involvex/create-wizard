@@ -4,7 +4,7 @@ title: Vite Template
 sidebar_label: Vite
 ---
 
-<!-- @format -->
+{/* @format */}
 
 This template provides a basic project setup using Vite.
 

@@ -4,7 +4,7 @@ title: Discord Bot Template
 sidebar_label: Discord Bot
 ---
 
-<!-- @format -->
+{/* @format */}
 
 This template provides a basic setup for creating a Discord bot using `discord.js`.
 

@@ -31,8 +31,8 @@ jobs:
       - name: Build Documentation
         run: |
           cd docs
-          npm install
-          npm run build
+          bun install
+          bun run build
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

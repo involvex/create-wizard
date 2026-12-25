@@ -4,7 +4,7 @@ title: React App Template
 sidebar_label: React App
 ---
 
-<!-- @format -->
+{/* @format */}
 
 This template provides a basic React application setup using Vite.
 

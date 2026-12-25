@@ -4,7 +4,7 @@ title: Next.js Template
 sidebar_label: Next.js
 ---
 
-<!-- @format -->
+{/* @format */}
 
 This template provides a basic Next.js project setup.
 

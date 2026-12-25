@@ -47,62 +47,6 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// node_modules/sisteransi/src/index.js
-var require_src = __commonJS({
-  "node_modules/sisteransi/src/index.js"(exports, module) {
-    "use strict";
-    var ESC2 = "\x1B";
-    var CSI2 = `${ESC2}[`;
-    var beep = "\x07";
-    var cursor3 = {
-      to(x2, y2) {
-        if (!y2) return `${CSI2}${x2 + 1}G`;
-        return `${CSI2}${y2 + 1};${x2 + 1}H`;
-      },
-      move(x2, y2) {
-        let ret = "";
-        if (x2 < 0) ret += `${CSI2}${-x2}D`;
-        else if (x2 > 0) ret += `${CSI2}${x2}C`;
-        if (y2 < 0) ret += `${CSI2}${-y2}A`;
-        else if (y2 > 0) ret += `${CSI2}${y2}B`;
-        return ret;
-      },
-      up: (count2 = 1) => `${CSI2}${count2}A`,
-      down: (count2 = 1) => `${CSI2}${count2}B`,
-      forward: (count2 = 1) => `${CSI2}${count2}C`,
-      backward: (count2 = 1) => `${CSI2}${count2}D`,
-      nextLine: (count2 = 1) => `${CSI2}E`.repeat(count2),
-      prevLine: (count2 = 1) => `${CSI2}F`.repeat(count2),
-      left: `${CSI2}G`,
-      hide: `${CSI2}?25l`,
-      show: `${CSI2}?25h`,
-      save: `${ESC2}7`,
-      restore: `${ESC2}8`
-    };
-    var scroll = {
-      up: (count2 = 1) => `${CSI2}S`.repeat(count2),
-      down: (count2 = 1) => `${CSI2}T`.repeat(count2)
-    };
-    var erase3 = {
-      screen: `${CSI2}2J`,
-      up: (count2 = 1) => `${CSI2}1J`.repeat(count2),
-      down: (count2 = 1) => `${CSI2}J`.repeat(count2),
-      line: `${CSI2}2K`,
-      lineEnd: `${CSI2}K`,
-      lineStart: `${CSI2}1K`,
-      lines(count2) {
-        let clear = "";
-        for (let i4 = 0; i4 < count2; i4++)
-          clear += this.line + (i4 < count2 - 1 ? cursor3.up() : "");
-        if (count2)
-          clear += cursor3.left;
-        return clear;
-      }
-    };
-    module.exports = { cursor: cursor3, scroll, erase: erase3, beep };
-  }
-});
-
 // node_modules/data-uri-to-buffer/dist/index.js
 function dataUriToBuffer(uri) {
   if (!/^data:/i.test(uri)) {
@@ -308,8 +252,8 @@ var require_ponyfill_es2018 = __commonJS({
         // without modifying the queue.
         peek() {
           const front = this._front;
-          const cursor3 = this._cursor;
-          return front._elements[cursor3];
+          const cursor2 = this._cursor;
+          return front._elements[cursor2];
         }
       }
       const AbortSteps = /* @__PURE__ */ Symbol("[[AbortSteps]]");
@@ -4718,17 +4662,17 @@ var init_file = __esm({
 
 // node_modules/formdata-polyfill/esm.min.js
 function formDataToBlob(F2, B = fetch_blob_default) {
-  var b = `${r2()}${r2()}`.replace(/\./g, "").slice(-28).padStart(32, "-"), c4 = [], p = `--${b}\r
+  var b = `${r2()}${r2()}`.replace(/\./g, "").slice(-28).padStart(32, "-"), c5 = [], p = `--${b}\r
 Content-Disposition: form-data; name="`;
-  F2.forEach((v, n4) => typeof v == "string" ? c4.push(p + e(n4) + `"\r
+  F2.forEach((v, n4) => typeof v == "string" ? c5.push(p + e(n4) + `"\r
 \r
 ${v.replace(/\r(?!\n)|(?<!\r)\n/g, "\r\n")}\r
-`) : c4.push(p + e(n4) + `"; filename="${e(v.name, 1)}"\r
+`) : c5.push(p + e(n4) + `"; filename="${e(v.name, 1)}"\r
 Content-Type: ${v.type || "application/octet-stream"}\r
 \r
 `, v, "\r\n"));
-  c4.push(`--${b}--`);
-  return new B(c4, { type: "multipart/form-data; boundary=" + b });
+  c5.push(`--${b}--`);
+  return new B(c5, { type: "multipart/form-data; boundary=" + b });
 }
 var t2, i3, h3, r2, m2, f, e, x, FormData;
 var init_esm_min = __esm({
@@ -4738,8 +4682,8 @@ var init_esm_min = __esm({
     ({ toStringTag: t2, iterator: i3, hasInstance: h3 } = Symbol);
     r2 = Math.random;
     m2 = "append,set,get,getAll,delete,keys,values,entries,forEach,constructor".split(",");
-    f = (a3, b, c4) => (a3 += "", /^(Blob|File)$/.test(b && b[t2]) ? [(c4 = c4 !== void 0 ? c4 + "" : b[t2] == "File" ? b.name : "blob", a3), b.name !== c4 || b[t2] == "blob" ? new file_default([b], c4, b) : b] : [a3, b + ""]);
-    e = (c4, f3) => (f3 ? c4 : c4.replace(/\r?\n|\r/g, "\r\n")).replace(/\n/g, "%0A").replace(/\r/g, "%0D").replace(/"/g, "%22");
+    f = (a3, b, c5) => (a3 += "", /^(Blob|File)$/.test(b && b[t2]) ? [(c5 = c5 !== void 0 ? c5 + "" : b[t2] == "File" ? b.name : "blob", a3), b.name !== c5 || b[t2] == "blob" ? new file_default([b], c5, b) : b] : [a3, b + ""]);
+    e = (c5, f3) => (f3 ? c5 : c5.replace(/\r?\n|\r/g, "\r\n")).replace(/\n/g, "%0A").replace(/\r/g, "%0D").replace(/"/g, "%22");
     x = (n4, a3, e2) => {
       if (a3.length < e2) {
         throw new TypeError(`Failed to execute '${n4}' on 'FormData': ${e2} arguments required, but only ${a3.length} present.`);
@@ -4771,14 +4715,14 @@ var init_esm_min = __esm({
       get(a3) {
         x("get", arguments, 1);
         a3 += "";
-        for (var b = this.#d, l2 = b.length, c4 = 0; c4 < l2; c4++) if (b[c4][0] === a3) return b[c4][1];
+        for (var b = this.#d, l = b.length, c5 = 0; c5 < l; c5++) if (b[c5][0] === a3) return b[c5][1];
         return null;
       }
       getAll(a3, b) {
         x("getAll", arguments, 1);
         b = [];
         a3 += "";
-        this.#d.forEach((c4) => c4[0] === a3 && b.push(c4[1]));
+        this.#d.forEach((c5) => c5[0] === a3 && b.push(c5[1]));
         return b;
       }
       has(a3) {
@@ -4788,16 +4732,16 @@ var init_esm_min = __esm({
       }
       forEach(a3, b) {
         x("forEach", arguments, 1);
-        for (var [c4, d] of this) a3.call(b, d, c4, this);
+        for (var [c5, d] of this) a3.call(b, d, c5, this);
       }
       set(...a3) {
         x("set", arguments, 2);
-        var b = [], c4 = true;
+        var b = [], c5 = true;
         a3 = f(...a3);
         this.#d.forEach((d) => {
-          d[0] === a3[0] ? c4 && (c4 = !b.push(a3)) : b.push(d);
+          d[0] === a3[0] ? c5 && (c5 = !b.push(a3)) : b.push(d);
         });
-        c4 && b.push(a3);
+        c5 && b.push(a3);
         this.#d = b;
       }
       *entries() {
@@ -5053,7 +4997,7 @@ async function toFormData(Body2, ct) {
   parser.end();
   return formData;
 }
-var s, S, f2, F, LF2, CR2, SPACE, HYPHEN, COLON, A, Z, lower, noop3, MultipartParser;
+var s, S, f2, F, LF2, CR2, SPACE, HYPHEN, COLON, A, Z2, lower, noop3, MultipartParser;
 var init_multipart_parser = __esm({
   "node_modules/node-fetch/src/utils/multipart-parser.js"() {
     init_from();
@@ -5082,8 +5026,8 @@ var init_multipart_parser = __esm({
     HYPHEN = 45;
     COLON = 58;
     A = 97;
-    Z = 122;
-    lower = (c4) => c4 | 32;
+    Z2 = 122;
+    lower = (c5) => c5 | 32;
     noop3 = () => {
     };
     MultipartParser = class {
@@ -5122,12 +5066,12 @@ var init_multipart_parser = __esm({
         const boundaryLength = this.boundary.length;
         const boundaryEnd = boundaryLength - 1;
         const bufferLength = data.length;
-        let c4;
+        let c5;
         let cl;
         const mark = (name) => {
           this[name + "Mark"] = i4;
         };
-        const clear = (name) => {
+        const clear2 = (name) => {
           delete this[name + "Mark"];
         };
         const callback = (callbackSymbol, start, end, ui8a) => {
@@ -5135,12 +5079,12 @@ var init_multipart_parser = __esm({
             this[callbackSymbol](ui8a && ui8a.subarray(start, end));
           }
         };
-        const dataCallback = (name, clear2) => {
+        const dataCallback = (name, clear3) => {
           const markSymbol = name + "Mark";
           if (!(markSymbol in this)) {
             return;
           }
-          if (clear2) {
+          if (clear3) {
             callback(name, this[markSymbol], i4, data);
             delete this[markSymbol];
           } else {
@@ -5149,22 +5093,22 @@ var init_multipart_parser = __esm({
           }
         };
         for (i4 = 0; i4 < length_; i4++) {
-          c4 = data[i4];
+          c5 = data[i4];
           switch (state) {
             case S.START_BOUNDARY:
               if (index === boundary.length - 2) {
-                if (c4 === HYPHEN) {
+                if (c5 === HYPHEN) {
                   flags |= F.LAST_BOUNDARY;
-                } else if (c4 !== CR2) {
+                } else if (c5 !== CR2) {
                   return;
                 }
                 index++;
                 break;
               } else if (index - 1 === boundary.length - 2) {
-                if (flags & F.LAST_BOUNDARY && c4 === HYPHEN) {
+                if (flags & F.LAST_BOUNDARY && c5 === HYPHEN) {
                   state = S.END;
                   flags = 0;
-                } else if (!(flags & F.LAST_BOUNDARY) && c4 === LF2) {
+                } else if (!(flags & F.LAST_BOUNDARY) && c5 === LF2) {
                   index = 0;
                   callback("onPartBegin");
                   state = S.HEADER_FIELD_START;
@@ -5173,10 +5117,10 @@ var init_multipart_parser = __esm({
                 }
                 break;
               }
-              if (c4 !== boundary[index + 2]) {
+              if (c5 !== boundary[index + 2]) {
                 index = -2;
               }
-              if (c4 === boundary[index + 2]) {
+              if (c5 === boundary[index + 2]) {
                 index++;
               }
               break;
@@ -5186,16 +5130,16 @@ var init_multipart_parser = __esm({
               index = 0;
             // falls through
             case S.HEADER_FIELD:
-              if (c4 === CR2) {
-                clear("onHeaderField");
+              if (c5 === CR2) {
+                clear2("onHeaderField");
                 state = S.HEADERS_ALMOST_DONE;
                 break;
               }
               index++;
-              if (c4 === HYPHEN) {
+              if (c5 === HYPHEN) {
                 break;
               }
-              if (c4 === COLON) {
+              if (c5 === COLON) {
                 if (index === 1) {
                   return;
                 }
@@ -5203,33 +5147,33 @@ var init_multipart_parser = __esm({
                 state = S.HEADER_VALUE_START;
                 break;
               }
-              cl = lower(c4);
-              if (cl < A || cl > Z) {
+              cl = lower(c5);
+              if (cl < A || cl > Z2) {
                 return;
               }
               break;
             case S.HEADER_VALUE_START:
-              if (c4 === SPACE) {
+              if (c5 === SPACE) {
                 break;
               }
               mark("onHeaderValue");
               state = S.HEADER_VALUE;
             // falls through
             case S.HEADER_VALUE:
-              if (c4 === CR2) {
+              if (c5 === CR2) {
                 dataCallback("onHeaderValue", true);
                 callback("onHeaderEnd");
                 state = S.HEADER_VALUE_ALMOST_DONE;
               }
               break;
             case S.HEADER_VALUE_ALMOST_DONE:
-              if (c4 !== LF2) {
+              if (c5 !== LF2) {
                 return;
               }
               state = S.HEADER_FIELD_START;
               break;
             case S.HEADERS_ALMOST_DONE:
-              if (c4 !== LF2) {
+              if (c5 !== LF2) {
                 return;
               }
               callback("onHeadersEnd");
@@ -5247,10 +5191,10 @@ var init_multipart_parser = __esm({
                   i4 += boundaryLength;
                 }
                 i4 -= boundaryEnd;
-                c4 = data[i4];
+                c5 = data[i4];
               }
               if (index < boundary.length) {
-                if (boundary[index] === c4) {
+                if (boundary[index] === c5) {
                   if (index === 0) {
                     dataCallback("onPartData", true);
                   }
@@ -5260,9 +5204,9 @@ var init_multipart_parser = __esm({
                 }
               } else if (index === boundary.length) {
                 index++;
-                if (c4 === CR2) {
+                if (c5 === CR2) {
                   flags |= F.PART_BOUNDARY;
-                } else if (c4 === HYPHEN) {
+                } else if (c5 === HYPHEN) {
                   flags |= F.LAST_BOUNDARY;
                 } else {
                   index = 0;
@@ -5270,7 +5214,7 @@ var init_multipart_parser = __esm({
               } else if (index - 1 === boundary.length) {
                 if (flags & F.PART_BOUNDARY) {
                   index = 0;
-                  if (c4 === LF2) {
+                  if (c5 === LF2) {
                     flags &= ~F.PART_BOUNDARY;
                     callback("onPartEnd");
                     callback("onPartBegin");
@@ -5278,7 +5222,7 @@ var init_multipart_parser = __esm({
                     break;
                   }
                 } else if (flags & F.LAST_BOUNDARY) {
-                  if (c4 === HYPHEN) {
+                  if (c5 === HYPHEN) {
                     callback("onPartEnd");
                     state = S.END;
                     flags = 0;
@@ -5290,7 +5234,7 @@ var init_multipart_parser = __esm({
                 }
               }
               if (index > 0) {
-                lookbehind[index - 1] = c4;
+                lookbehind[index - 1] = c5;
               } else if (previousIndex > 0) {
                 const _lookbehind = new Uint8Array(lookbehind.buffer, lookbehind.byteOffset, lookbehind.byteLength);
                 callback("onPartData", 0, previousIndex, _lookbehind);
@@ -5360,7 +5304,7 @@ async function consumeBody(data) {
   }
   if (body.readableEnded === true || body._readableState.ended === true) {
     try {
-      if (accum.every((c4) => typeof c4 === "string")) {
+      if (accum.every((c5) => typeof c5 === "string")) {
         return Buffer5.from(accum.join(""));
       }
       return Buffer5.concat(accum, accumBytes);
@@ -13400,8 +13344,8 @@ import { fileURLToPath as fileURLToPath3 } from "url";
 // node_modules/@clack/core/dist/index.mjs
 import { styleText } from "node:util";
 import { stdout, stdin } from "node:process";
-import * as l from "node:readline";
-import l__default from "node:readline";
+import * as f$1 from "node:readline";
+import f__default from "node:readline";
 
 // node_modules/fast-string-truncated-width/dist/utils.js
 var getCodePointsLength = /* @__PURE__ */ (() => {
@@ -13489,7 +13433,7 @@ var getStringTruncatedWidth = (input, truncationOptions = {}, widthOptions = {})
     if (index >= length) {
       break outer;
     }
-    for (let i4 = 0, l2 = PARSE_BLOCKS.length; i4 < l2; i4++) {
+    for (let i4 = 0, l = PARSE_BLOCKS.length; i4 < l; i4++) {
       const [BLOCK_RE, BLOCK_WIDTH] = PARSE_BLOCKS[i4];
       BLOCK_RE.lastIndex = index;
       if (BLOCK_RE.test(input)) {
@@ -13540,7 +13484,9 @@ var ANSI_CSI = "[";
 var ANSI_OSC = "]";
 var ANSI_SGR_TERMINATOR = "m";
 var ANSI_ESCAPE_LINK = `${ANSI_OSC}8;;`;
-var GROUP_REGEX = new RegExp(`(?:\\${ANSI_CSI}(?<code>\\d+)m|\\${ANSI_ESCAPE_LINK}(?<uri>.*)${ANSI_ESCAPE_BELL})`, "y");
+var GROUP_REGEX = new RegExp(`(?:\\${ANSI_CSI}(?<code>\\d+)m|\\${ANSI_ESCAPE_LINK}(?<uri>[^${ANSI_ESCAPE_BELL}]*)${ANSI_ESCAPE_BELL})`, "y");
+var ESC_REGEX = new RegExp(`[${ESC}${CSI}
+]`, "g");
 var getClosingCode = (openingCode) => {
   if (openingCode >= 30 && openingCode <= 37)
     return 39;
@@ -13568,8 +13514,11 @@ var getClosingCode = (openingCode) => {
 };
 var wrapAnsiCode = (code) => `${ESC}${ANSI_CSI}${code}${ANSI_SGR_TERMINATOR}`;
 var wrapAnsiHyperlink = (url) => `${ESC}${ANSI_ESCAPE_LINK}${url}${ANSI_ESCAPE_BELL}`;
+var hasSegmenter = typeof Intl !== "undefined" && typeof Intl.Segmenter === "function";
+var segmenter = hasSegmenter ? new Intl.Segmenter() : void 0;
+var NON_ASCII_REGEX = new RegExp("\\P{ASCII}", "u");
 var wrapWord = (rows, word, columns) => {
-  const characters = word[Symbol.iterator]();
+  const characters = (segmenter && NON_ASCII_REGEX.test(word) ? Array.from(segmenter.segment(word), (segment) => segment.segment) : word)[Symbol.iterator]();
   let isInsideEscape = false;
   let isInsideLinkEscape = false;
   let lastRow = rows.at(-1);
@@ -13596,7 +13545,7 @@ var wrapWord = (rows, word, columns) => {
           isInsideEscape = false;
           isInsideLinkEscape = false;
         }
-      } else if (character === ANSI_SGR_TERMINATOR) {
+      } else if (character[0] === ANSI_SGR_TERMINATOR) {
         isInsideEscape = false;
       }
     } else {
@@ -13615,7 +13564,15 @@ var wrapWord = (rows, word, columns) => {
     rows[rows.length - 2] += rows.pop();
   }
 };
+var NON_PRINTABLE_ASCII_REGEX = /[^\x20-\x7E]/;
 var stringVisibleTrimSpacesRight = (string) => {
+  if (!NON_PRINTABLE_ASCII_REGEX.test(string)) {
+    let end = string.length;
+    while (end && string.charCodeAt(end - 1) === 32) {
+      end--;
+    }
+    return end === string.length ? string : string.slice(0, end);
+  }
   const words = string.split(" ");
   let last = words.length;
   while (last) {
@@ -13692,45 +13649,68 @@ var exec = (string, columns, options = {}) => {
     rows = rows.map((row) => stringVisibleTrimSpacesRight(row));
   }
   const preString = rows.join("\n");
-  let inSurrogate = false;
-  for (let i4 = 0; i4 < preString.length; i4++) {
-    const character = preString[i4];
-    returnValue += character;
-    if (!inSurrogate) {
-      inSurrogate = character >= "\uD800" && character <= "\uDBFF";
-      if (inSurrogate) {
-        continue;
-      }
-    } else {
-      inSurrogate = false;
+  const length = preString.length;
+  const close = () => {
+    if (escapeUrl) {
+      returnValue += wrapAnsiHyperlink("");
     }
-    if (character === ESC || character === CSI) {
-      GROUP_REGEX.lastIndex = i4 + 1;
-      const groupsResult = GROUP_REGEX.exec(preString);
-      const groups = groupsResult?.groups;
+    const closingCode = escapeCode ? getClosingCode(escapeCode) : void 0;
+    if (escapeCode && closingCode) {
+      returnValue += wrapAnsiCode(closingCode);
+    }
+  };
+  const reopen = () => {
+    if (escapeCode && getClosingCode(escapeCode)) {
+      returnValue += wrapAnsiCode(escapeCode);
+    }
+    if (escapeUrl) {
+      returnValue += wrapAnsiHyperlink(escapeUrl);
+    }
+  };
+  let i4 = 0;
+  while (i4 < length) {
+    ESC_REGEX.lastIndex = i4;
+    const special = ESC_REGEX.exec(preString);
+    if (special === null) {
+      returnValue += preString.slice(i4);
+      break;
+    }
+    const index = special.index;
+    if (index > i4) {
+      returnValue += preString.slice(i4, index);
+      if (preString[index] === "\n") {
+        close();
+      }
+    }
+    const character = preString[index];
+    returnValue += character;
+    if (character === "\n") {
+      if (preString[index + 1] === "\n") {
+        close();
+      } else {
+        reopen();
+      }
+      i4 = index + 1;
+      continue;
+    }
+    let end = index;
+    GROUP_REGEX.lastIndex = index + 1;
+    const groupsResult = GROUP_REGEX.exec(preString);
+    if (groupsResult) {
+      const groups = groupsResult.groups;
       if (groups?.code !== void 0) {
         const code = Number.parseFloat(groups.code);
         escapeCode = code === END_CODE ? void 0 : code;
       } else if (groups?.uri !== void 0) {
         escapeUrl = groups.uri.length === 0 ? void 0 : groups.uri;
       }
+      returnValue += groupsResult[0];
+      end += groupsResult[0].length;
     }
-    if (preString[i4 + 1] === "\n") {
-      if (escapeUrl) {
-        returnValue += wrapAnsiHyperlink("");
-      }
-      const closingCode = escapeCode ? getClosingCode(escapeCode) : void 0;
-      if (escapeCode && closingCode) {
-        returnValue += wrapAnsiCode(closingCode);
-      }
-    } else if (character === "\n") {
-      if (escapeCode && getClosingCode(escapeCode)) {
-        returnValue += wrapAnsiCode(escapeCode);
-      }
-      if (escapeUrl) {
-        returnValue += wrapAnsiHyperlink(escapeUrl);
-      }
+    if (preString[end + 1] === "\n") {
+      close();
     }
+    i4 = end + 1;
   }
   return returnValue;
 };
@@ -13739,14 +13719,66 @@ function wrapAnsi(string, columns, options) {
   return String(string).normalize().split(CRLF_OR_LF).map((line) => exec(line, columns, options)).join("\n");
 }
 
+// node_modules/sisteransi/dist/index.js
+var ESC2 = "\x1B";
+var CSI2 = `${ESC2}[`;
+var cursor = {
+  to(x2, y) {
+    if (y === void 0)
+      return `${CSI2}${x2 + 1}G`;
+    return `${CSI2}${y + 1};${x2 + 1}H`;
+  },
+  move(x2, y) {
+    let ret = "";
+    if (x2 < 0)
+      ret += `${CSI2}${-x2}D`;
+    else if (x2 > 0)
+      ret += `${CSI2}${x2}C`;
+    if (y < 0)
+      ret += `${CSI2}${-y}A`;
+    else if (y > 0)
+      ret += `${CSI2}${y}B`;
+    return ret;
+  },
+  up: (count2 = 1) => count2 === 0 ? "" : `${CSI2}${count2}A`,
+  down: (count2 = 1) => count2 === 0 ? "" : `${CSI2}${count2}B`,
+  forward: (count2 = 1) => count2 === 0 ? "" : `${CSI2}${count2}C`,
+  backward: (count2 = 1) => count2 === 0 ? "" : `${CSI2}${count2}D`,
+  nextLine: (count2 = 1) => `${CSI2}E`.repeat(count2),
+  prevLine: (count2 = 1) => `${CSI2}F`.repeat(count2),
+  left: `${CSI2}G`,
+  hide: `${CSI2}?25l`,
+  show: `${CSI2}?25h`,
+  save: `${ESC2}7`,
+  restore: `${ESC2}8`
+};
+var erase = {
+  screen: `${CSI2}2J`,
+  up: (count2 = 1) => `${CSI2}1J`.repeat(count2),
+  down: (count2 = 1) => `${CSI2}J`.repeat(count2),
+  line: `${CSI2}2K`,
+  lineEnd: `${CSI2}K`,
+  lineStart: `${CSI2}1K`,
+  lines(count2) {
+    let clear2 = "";
+    for (let i4 = 0; i4 < count2; i4++)
+      clear2 += this.line + (i4 < count2 - 1 ? cursor.up() : "");
+    if (count2)
+      clear2 += cursor.left;
+    return clear2;
+  }
+};
+var clear = {
+  screen: `${ESC2}c`
+};
+
 // node_modules/@clack/core/dist/index.mjs
-var import_sisteransi = __toESM(require_src(), 1);
 import { ReadStream } from "node:tty";
-function findCursor(s2, o2, l2) {
-  if (!l2.some((r3) => !r3.disabled))
-    return s2;
-  const t3 = s2 + o2, n4 = Math.max(l2.length - 1, 0), e2 = t3 < 0 ? n4 : t3 > n4 ? 0 : t3;
-  return l2[e2]?.disabled ? findCursor(e2, o2 < 0 ? -1 : 1, l2) : e2;
+function findCursor(o2, s2, l) {
+  if (!l.some((r3) => !r3.disabled))
+    return o2;
+  const t3 = o2 + s2, n4 = Math.max(l.length - 1, 0), e2 = t3 < 0 ? n4 : t3 > n4 ? 0 : t3;
+  return l[e2]?.disabled ? findCursor(e2, s2 < 0 ? -1 : 1, l) : e2;
 }
 var a$1 = ["up", "down", "left", "right", "space", "enter", "cancel"];
 var t = [
@@ -13835,42 +13867,42 @@ function block({
   overwrite: o2 = true,
   hideCursor: n4 = true
 } = {}) {
-  const s2 = l.createInterface({
+  const s2 = f$1.createInterface({
     input: e2,
     output: r3,
     prompt: "",
     tabSize: 1
   });
-  l.emitKeypressEvents(e2, s2), e2 instanceof ReadStream && e2.isTTY && e2.setRawMode(true);
-  const t3 = (f3, { name: a3, sequence: w }) => {
-    const c4 = String(f3);
-    if (isActionKey([c4, a3, w], "cancel")) {
-      n4 && r3.write(import_sisteransi.cursor.show), process.exit(0);
+  f$1.emitKeypressEvents(e2, s2), e2 instanceof ReadStream && e2.isTTY && e2.setRawMode(true);
+  const t3 = (l, { name: i4, sequence: p }) => {
+    const w = String(l);
+    if (isActionKey([w, i4, p], "cancel")) {
+      n4 && r3.write(cursor.show), process.exit(0);
       return;
     }
     if (!o2) return;
-    const i4 = a3 === "return" ? 0 : -1, m3 = a3 === "return" ? -1 : 0;
-    l.moveCursor(r3, i4, m3, () => {
-      l.clearLine(r3, 1, () => {
+    const c5 = i4 === "return" ? 0 : -1, a3 = i4 === "return" ? -1 : 0;
+    f$1.moveCursor(r3, c5, a3, () => {
+      f$1.clearLine(r3, 1, () => {
         e2.once("keypress", t3);
       });
     });
   };
-  return n4 && r3.write(import_sisteransi.cursor.hide), e2.once("keypress", t3), () => {
-    e2.off("keypress", t3), n4 && r3.write(import_sisteransi.cursor.show), e2 instanceof ReadStream && e2.isTTY && !R && e2.setRawMode(false), s2.terminal = false, s2.close();
+  return n4 && r3.write(cursor.hide), e2.once("keypress", t3), () => {
+    e2.off("keypress", t3), n4 && r3.write(cursor.show), e2 instanceof ReadStream && e2.isTTY && !R && e2.setRawMode(false), s2.terminal = false, s2.close();
   };
 }
 var getColumns = (e2) => "columns" in e2 && typeof e2.columns == "number" ? e2.columns : 80;
 var getRows = (e2) => "rows" in e2 && typeof e2.rows == "number" ? e2.rows : 20;
 function wrapTextWithPrefix(e2, r3, o2, n4 = o2, s2 = o2, t3) {
-  const f3 = getColumns(e2 ?? stdout);
-  return wrapAnsi(r3, f3 - o2.length, {
+  const l = getColumns(e2 ?? stdout), i4 = dist_default2(o2);
+  return wrapAnsi(r3, l - i4, {
     hard: true,
     trim: false
   }).split(`
-`).map((c4, i4, m3) => {
-    const d = t3 ? t3(c4, i4) : c4;
-    return i4 === 0 ? `${n4}${d}` : i4 === m3.length - 1 ? `${s2}${d}` : `${o2}${d}`;
+`).map((c5, a3, g) => {
+    const m3 = t3 ? t3(c5, a3) : c5;
+    return a3 === 0 ? `${n4}${m3}` : a3 === g.length - 1 ? `${s2}${m3}` : `${o2}${m3}`;
   }).join(`
 `);
 }
@@ -13881,7 +13913,7 @@ function runValidation(e2, a3) {
   }
   return e2(a3);
 }
-var y = class {
+var C$1 = class C {
   input;
   output;
   _abortSignal;
@@ -13963,16 +13995,16 @@ var y = class {
           { once: true }
         );
       }
-      this.rl = l__default.createInterface({
+      this.rl = f__default.createInterface({
         input: this.input,
         tabSize: 2,
         prompt: "",
         escapeCodeTimeout: 50,
         terminal: true
       }), this.rl.prompt(), this.opts.initialUserInput !== void 0 && this._setUserInput(this.opts.initialUserInput, true), this.input.on("keypress", this.onKeypress), setRawMode(this.input, true), this.output.on("resize", this.render), this.render(), this.once("submit", () => {
-        this.output.write(import_sisteransi.cursor.show), this.output.off("resize", this.render), setRawMode(this.input, false), t3(this.value);
+        this.output.write(cursor.show), this.output.off("resize", this.render), setRawMode(this.input, false), t3(this.value);
       }), this.once("cancel", () => {
-        this.output.write(import_sisteransi.cursor.show), this.output.off("resize", this.render), setRawMode(this.input, false), t3(CANCEL_SYMBOL);
+        this.output.write(cursor.show), this.output.off("resize", this.render), setRawMode(this.input, false), t3(CANCEL_SYMBOL);
       });
     });
   }
@@ -14009,18 +14041,18 @@ var y = class {
 `), setRawMode(this.input, false), this.rl?.close(), this.rl = void 0, this.emit(`${this.state}`, this.value), this.unsubscribe();
   }
   restoreCursor() {
-    const t3 = wrapAnsi(this._prevFrame, process.stdout.columns, { hard: true, trim: false }).split(`
+    const t3 = wrapAnsi(this._prevFrame, getColumns(this.output), { hard: true, trim: false }).split(`
 `).length - 1;
-    this.output.write(import_sisteransi.cursor.move(-999, t3 * -1));
+    this.output.write(cursor.move(-999, t3 * -1));
   }
   render() {
-    const t3 = wrapAnsi(this._render(this) ?? "", process.stdout.columns, {
+    const t3 = wrapAnsi(this._render(this) ?? "", getColumns(this.output), {
       hard: true,
       trim: false
     });
     if (t3 !== this._prevFrame) {
       if (this.state === "initial")
-        this.output.write(import_sisteransi.cursor.hide);
+        this.output.write(cursor.hide);
       else {
         const e2 = diffLines(this._prevFrame, t3), i4 = getRows(this.output);
         if (this.restoreCursor(), e2) {
@@ -14031,33 +14063,33 @@ var y = class {
             return;
           }
           if (e2.lines.length === 1) {
-            this.output.write(import_sisteransi.cursor.move(0, n4 - r3)), this.output.write(import_sisteransi.erase.lines(1));
+            this.output.write(cursor.move(0, n4 - r3)), this.output.write(erase.lines(1));
             const o2 = t3.split(`
 `);
-            this.output.write(o2[n4]), this._prevFrame = t3, this.output.write(import_sisteransi.cursor.move(0, o2.length - n4 - 1));
+            this.output.write(o2[n4]), this._prevFrame = t3, this.output.write(cursor.move(0, o2.length - n4 - 1));
             return;
           } else if (e2.lines.length > 1) {
             if (s2 < r3)
               n4 = s2;
             else {
               const h4 = n4 - r3;
-              h4 > 0 && this.output.write(import_sisteransi.cursor.move(0, h4));
+              h4 > 0 && this.output.write(cursor.move(0, h4));
             }
-            this.output.write(import_sisteransi.erase.down());
-            const f3 = t3.split(`
+            this.output.write(erase.down());
+            const m3 = t3.split(`
 `).slice(n4);
-            this.output.write(f3.join(`
+            this.output.write(m3.join(`
 `)), this._prevFrame = t3;
             return;
           }
         }
-        this.output.write(import_sisteransi.erase.down());
+        this.output.write(erase.down());
       }
       this.output.write(t3), this.state === "initial" && (this.state = "active"), this._prevFrame = t3;
     }
   }
 };
-var r = class extends y {
+var r = class extends C$1 {
   get cursor() {
     return this.value ? 0 : 1;
   }
@@ -14068,13 +14100,13 @@ var r = class extends y {
     super(t3, false), this.value = !!t3.initialValue, this.on("userInput", () => {
       this.value = this._value;
     }), this.on("confirm", (i4) => {
-      this.output.write(import_sisteransi.cursor.move(0, -1)), this.value = i4, this.state = "submit", this.close();
+      this.output.write(cursor.move(0, -1)), this.value = i4, this.state = "submit", this.close();
     }), this.on("cursor", () => {
       this.value = !this.value;
     });
   }
 };
-var a2 = class extends y {
+var a2 = class extends C$1 {
   options;
   cursor = 0;
   get _value() {
@@ -14105,8 +14137,8 @@ var a2 = class extends y {
       this.options.findIndex(({ value: t3 }) => t3 === e2.cursorAt),
       0
     );
-    this.cursor = this.options[i4]?.disabled ? findCursor(i4, 1, this.options) : i4, this.on("key", (t3, l2) => {
-      l2.name === "a" && this.toggleAll(), l2.name === "i" && this.toggleInvert();
+    this.cursor = this.options[i4]?.disabled ? findCursor(i4, 1, this.options) : i4, this.on("key", (t3, s2) => {
+      s2.name === "a" && this.toggleAll(), s2.name === "i" && this.toggleInvert(), s2.name === void 0 && t3 === "\u3000" && this.toggleValue();
     }), this.on("cursor", (t3) => {
       switch (t3) {
         case "left":
@@ -14124,7 +14156,7 @@ var a2 = class extends y {
     });
   }
 };
-var n$1 = class n2 extends y {
+var n$1 = class n2 extends C$1 {
   options;
   cursor = 0;
   get _selectedValue() {
@@ -14152,7 +14184,7 @@ var n$1 = class n2 extends y {
     });
   }
 };
-var n3 = class extends y {
+var n3 = class extends C$1 {
   get userInputWithCursor() {
     if (this.state === "submit")
       return this.userInput;
@@ -14180,7 +14212,6 @@ var n3 = class extends y {
 // node_modules/@clack/prompts/dist/index.mjs
 import { styleText as styleText2, stripVTControlCharacters as stripVTControlCharacters2 } from "node:util";
 import process$1 from "node:process";
-var import_sisteransi2 = __toESM(require_src(), 1);
 function isUnicodeSupported2() {
   if (process$1.platform !== "win32") {
     return process$1.env.TERM !== "linux";
@@ -14189,7 +14220,7 @@ function isUnicodeSupported2() {
 }
 var unicode = isUnicodeSupported2();
 var isCI = () => process.env.CI === "true";
-var unicodeOr = (o2, e2) => unicode ? o2 : e2;
+var unicodeOr = (e2, o2) => unicode ? e2 : o2;
 var S_STEP_ACTIVE = unicodeOr("\u25C6", "*");
 var S_STEP_CANCEL = unicodeOr("\u25A0", "x");
 var S_STEP_ERROR = unicodeOr("\u25B2", "x");
@@ -14215,8 +14246,8 @@ var S_INFO = unicodeOr("\u25CF", "\u2022");
 var S_SUCCESS = unicodeOr("\u25C6", "*");
 var S_WARN = unicodeOr("\u25B2", "!");
 var S_ERROR = unicodeOr("\u25A0", "x");
-var symbol = (o2) => {
-  switch (o2) {
+var symbol = (e2) => {
+  switch (e2) {
     case "initial":
     case "active":
       return styleText2("cyan", S_STEP_ACTIVE);
@@ -14230,8 +14261,8 @@ var symbol = (o2) => {
       return styleText2("dim", S_STEP_ACTIVE);
   }
 };
-var symbolBar = (o2) => {
-  switch (o2) {
+var symbolBar = (e2) => {
+  switch (e2) {
     case "initial":
     case "active":
       return styleText2("cyan", S_BAR);
@@ -14243,49 +14274,50 @@ var symbolBar = (o2) => {
       return styleText2("green", S_BAR);
   }
 };
-function formatInstructionFooter(o2, e2) {
-  const r3 = [`${e2 ? `${styleText2("cyan", S_BAR)}  ` : ""}${o2.join(" \u2022 ")}`];
-  return e2 && r3.push(styleText2("cyan", S_BAR_END)), r3;
+function formatInstructionFooter(e2, o2, r3) {
+  const s2 = r3 ? `${styleText2("cyan", S_BAR)}  ` : "", n4 = wrapTextWithPrefix(e2, o2.join(" \u2022 "), s2).split(`
+`);
+  return r3 && n4.push(styleText2("cyan", S_BAR_END)), n4;
 }
-var I = (l2, e2, w, p, b, C = false) => {
+var E$1 = (l, e2, w, p, b, C2 = false) => {
   let r3 = e2, O = 0;
-  if (C)
+  if (C2)
     for (let i4 = p - 1; i4 >= w; i4--) {
-      const m3 = l2[i4];
+      const m3 = l[i4];
       if (m3 && (r3 -= m3.length), O++, r3 <= b) break;
     }
   else
     for (let i4 = w; i4 < p; i4++) {
-      const m3 = l2[i4];
+      const m3 = l[i4];
       if (m3 && (r3 -= m3.length), O++, r3 <= b) break;
     }
   return { lineCount: r3, removals: O };
 };
 var limitOptions = ({
-  cursor: l2,
+  cursor: l,
   options: e2,
   style: w,
   output: p = process.stdout,
   maxItems: b = Number.POSITIVE_INFINITY,
-  columnPadding: C = 0,
+  columnPadding: C2 = 0,
   rowPadding: r3 = 4
 }) => {
-  const i4 = getColumns(p) - C, m3 = getRows(p), M = styleText2("dim", "..."), v = Math.max(m3 - r3, 0), a3 = Math.max(Math.min(b, v), 5);
+  const i4 = getColumns(p) - C2, m3 = getRows(p), M = styleText2("dim", "..."), v = Math.max(m3 - r3, 0), a3 = Math.max(Math.min(b, v), 5);
   let f3 = 0;
-  l2 >= a3 - 3 && (f3 = Math.max(
-    Math.min(l2 - a3 + 3, e2.length - a3),
+  l >= a3 - 3 && (f3 = Math.max(
+    Math.min(l - a3 + 3, e2.length - a3),
     0
   ));
-  let d = a3 < e2.length && f3 > 0, c4 = a3 < e2.length && f3 + a3 < e2.length;
-  const W2 = Math.min(
+  let d = a3 < e2.length && f3 > 0, c5 = a3 < e2.length && f3 + a3 < e2.length;
+  const I = Math.min(
     f3 + a3,
     e2.length
   ), s2 = [];
   let g = 0;
-  d && g++, c4 && g++;
-  const T = f3 + (d ? 1 : 0), y2 = W2 - (c4 ? 1 : 0);
-  for (let t3 = T; t3 < y2; t3++) {
-    const n4 = e2[t3], o2 = n4 ? w(n4, t3 === l2) : "", h4 = wrapAnsi(o2, i4, {
+  d && g++, c5 && g++;
+  const T = f3 + (d ? 1 : 0), W = I - (c5 ? 1 : 0);
+  for (let t3 = T; t3 < W; t3++) {
+    const n4 = e2[t3], o2 = n4 !== void 0 ? w(n4, t3 === l) : "", h4 = wrapAnsi(o2, i4, {
       hard: true,
       trim: false
     }).split(`
@@ -14294,9 +14326,9 @@ var limitOptions = ({
   }
   if (g > v) {
     let t3 = 0, n4 = 0, o2 = g;
-    const h4 = l2 - T;
+    const h4 = l - T;
     let u4 = v;
-    const L = () => I(s2, o2, 0, h4, u4), E = () => I(
+    const L = () => E$1(s2, o2, 0, h4, u4), y = () => E$1(
       s2,
       o2,
       h4 + 1,
@@ -14304,14 +14336,14 @@ var limitOptions = ({
       u4,
       true
     );
-    d ? ({ lineCount: o2, removals: t3 } = L(), o2 > u4 && (c4 || (u4 -= 1), { lineCount: o2, removals: n4 } = E())) : (c4 || (u4 -= 1), { lineCount: o2, removals: n4 } = E(), o2 > u4 && (u4 -= 1, { lineCount: o2, removals: t3 } = L())), t3 > 0 && (d = true, s2.splice(0, t3)), n4 > 0 && (c4 = true, s2.splice(s2.length - n4, n4));
+    d ? ({ lineCount: o2, removals: t3 } = L(), o2 > u4 && (c5 || (u4 -= 1), { lineCount: o2, removals: n4 } = y())) : (c5 || (u4 -= 1), { lineCount: o2, removals: n4 } = y(), o2 > u4 && (u4 -= 1, { lineCount: o2, removals: t3 } = L())), t3 > 0 && (d = true, s2.splice(0, t3)), n4 > 0 && (c5 = true, s2.splice(s2.length - n4, n4));
   }
   const x2 = [];
   d && x2.push(M);
   for (const t3 of s2)
     for (const n4 of t3)
       x2.push(n4);
-  return c4 && x2.push(M), x2;
+  return c5 && x2.push(M), x2;
 };
 var confirm = (e2) => {
   const a3 = e2.active ?? "Yes", o2 = e2.inactive ?? "No";
@@ -14323,22 +14355,22 @@ var confirm = (e2) => {
     output: e2.output,
     initialValue: e2.initialValue ?? true,
     render() {
-      const i4 = e2.withGuide ?? settings.withGuide, u4 = `${symbol(this.state)}  `, l2 = i4 ? `${styleText2("gray", S_BAR)}  ` : "", f3 = wrapTextWithPrefix(
+      const i4 = e2.withGuide ?? settings.withGuide, u4 = `${symbol(this.state)}  `, l = i4 ? `${styleText2("gray", S_BAR)}  ` : "", f3 = wrapTextWithPrefix(
         e2.output,
         e2.message,
-        l2,
+        l,
         u4
       ), s2 = `${i4 ? `${styleText2("gray", S_BAR)}
 ` : ""}${f3}
-`, c4 = this.value ? a3 : o2;
+`, c5 = this.value ? a3 : o2;
       switch (this.state) {
         case "submit": {
           const r3 = i4 ? `${styleText2("gray", S_BAR)}  ` : "";
-          return `${s2}${r3}${styleText2("dim", c4)}`;
+          return `${s2}${r3}${styleText2("dim", c5)}`;
         }
         case "cancel": {
           const r3 = i4 ? `${styleText2("gray", S_BAR)}  ` : "";
-          return `${s2}${r3}${styleText2(["strikethrough", "dim"], c4)}${i4 ? `
+          return `${s2}${r3}${styleText2(["strikethrough", "dim"], c5)}${i4 ? `
 ${styleText2("gray", S_BAR)}` : ""}`;
         }
         default: {
@@ -14372,22 +14404,22 @@ var MULTISELECT_INSTRUCTIONS = [
   `${styleText2("dim", "Space:")} select`,
   `${styleText2("dim", "Enter:")} confirm`
 ];
-var m = (i4, u4) => i4.split(`
+var m = (n4, u4) => n4.split(`
 `).map((d) => u4(d)).join(`
 `);
-var multiselect = (i4) => {
+var multiselect = (n4) => {
   const u4 = (t3, a3) => {
     const r3 = t3.label ?? String(t3.value);
     return a3 === "disabled" ? `${styleText2("gray", S_CHECKBOX_INACTIVE)} ${m(r3, (o2) => styleText2(["strikethrough", "gray"], o2))}${t3.hint ? ` ${styleText2("dim", `(${t3.hint ?? "disabled"})`)}` : ""}` : a3 === "active" ? `${styleText2("cyan", S_CHECKBOX_ACTIVE)} ${r3}${t3.hint ? ` ${styleText2("dim", `(${t3.hint})`)}` : ""}` : a3 === "selected" ? `${styleText2("green", S_CHECKBOX_SELECTED)} ${m(r3, (o2) => styleText2("dim", o2))}${t3.hint ? ` ${styleText2("dim", `(${t3.hint})`)}` : ""}` : a3 === "cancelled" ? `${m(r3, (o2) => styleText2(["strikethrough", "dim"], o2))}` : a3 === "active-selected" ? `${styleText2("green", S_CHECKBOX_SELECTED)} ${r3}${t3.hint ? ` ${styleText2("dim", `(${t3.hint})`)}` : ""}` : a3 === "submitted" ? `${m(r3, (o2) => styleText2("dim", o2))}` : `${styleText2("dim", S_CHECKBOX_INACTIVE)} ${m(r3, (o2) => styleText2("dim", o2))}`;
-  }, d = i4.required ?? true, x2 = i4.showInstructions ?? true;
+  }, d = n4.required ?? true, x2 = n4.showInstructions ?? true;
   return new a2({
-    options: i4.options,
-    signal: i4.signal,
-    input: i4.input,
-    output: i4.output,
-    initialValues: i4.initialValues,
+    options: n4.options,
+    signal: n4.signal,
+    input: n4.input,
+    output: n4.output,
+    initialValues: n4.initialValues,
     required: d,
-    cursorAt: i4.cursorAt,
+    cursorAt: n4.cursorAt,
     validate(t3) {
       if (d && (t3 === void 0 || t3.length === 0))
         return `Please select at least one option.
@@ -14403,75 +14435,75 @@ ${styleText2(
         )}`;
     },
     render() {
-      const t3 = i4.withGuide ?? settings.withGuide, a3 = wrapTextWithPrefix(
-        i4.output,
-        i4.message,
+      const t3 = n4.withGuide ?? settings.withGuide, a3 = wrapTextWithPrefix(
+        n4.output,
+        n4.message,
         t3 ? `${symbolBar(this.state)}  ` : "",
         `${symbol(this.state)}  `
       ), r3 = `${t3 ? `${styleText2("gray", S_BAR)}
 ` : ""}${a3}
-`, o2 = this.value ?? [], g = (n4, l2) => {
-        if (n4.disabled)
-          return u4(n4, "disabled");
-        const s2 = o2.includes(n4.value);
-        return l2 && s2 ? u4(n4, "active-selected") : s2 ? u4(n4, "selected") : u4(n4, l2 ? "active" : "inactive");
+`, o2 = this.value ?? [], g = (i4, l) => {
+        if (i4.disabled)
+          return u4(i4, "disabled");
+        const s2 = o2.includes(i4.value);
+        return l && s2 ? u4(i4, "active-selected") : s2 ? u4(i4, "selected") : u4(i4, l ? "active" : "inactive");
       };
       switch (this.state) {
         case "submit": {
-          const n4 = this.options.filter(({ value: s2 }) => o2.includes(s2)).map((s2) => u4(s2, "submitted")).join(styleText2("dim", ", ")) || styleText2("dim", "none"), l2 = wrapTextWithPrefix(
-            i4.output,
-            n4,
+          const i4 = this.options.filter(({ value: s2 }) => o2.includes(s2)).map((s2) => u4(s2, "submitted")).join(styleText2("dim", ", ")) || styleText2("dim", "none"), l = wrapTextWithPrefix(
+            n4.output,
+            i4,
             t3 ? `${styleText2("gray", S_BAR)}  ` : ""
           );
-          return `${r3}${l2}`;
+          return `${r3}${l}`;
         }
         case "cancel": {
-          const n4 = this.options.filter(({ value: s2 }) => o2.includes(s2)).map((s2) => u4(s2, "cancelled")).join(styleText2("dim", ", "));
-          if (n4.trim() === "")
+          const i4 = this.options.filter(({ value: s2 }) => o2.includes(s2)).map((s2) => u4(s2, "cancelled")).join(styleText2("dim", ", "));
+          if (i4.trim() === "")
             return `${r3}${styleText2("gray", S_BAR)}`;
-          const l2 = wrapTextWithPrefix(
-            i4.output,
-            n4,
+          const l = wrapTextWithPrefix(
+            n4.output,
+            i4,
             t3 ? `${styleText2("gray", S_BAR)}  ` : ""
           );
-          return `${r3}${l2}${t3 ? `
+          return `${r3}${l}${t3 ? `
 ${styleText2("gray", S_BAR)}` : ""}`;
         }
         case "error": {
-          const n4 = t3 ? `${styleText2("yellow", S_BAR)}  ` : "", l2 = this.error.split(`
+          const i4 = t3 ? `${styleText2("yellow", S_BAR)}  ` : "", l = this.error.split(`
 `).map(
             ($2, v) => v === 0 ? `${t3 ? `${styleText2("yellow", S_BAR_END)}  ` : ""}${styleText2("yellow", $2)}` : `   ${$2}`
           ).join(`
 `), s2 = r3.split(`
-`).length, h4 = l2.split(`
+`).length, h4 = l.split(`
 `).length + 1;
-          return `${r3}${n4}${limitOptions({
-            output: i4.output,
+          return `${r3}${i4}${limitOptions({
+            output: n4.output,
             options: this.options,
             cursor: this.cursor,
-            maxItems: i4.maxItems,
-            columnPadding: n4.length,
+            maxItems: n4.maxItems,
+            columnPadding: i4.length,
             rowPadding: s2 + h4,
             style: g
           }).join(`
-${n4}`)}
-${l2}
+${i4}`)}
+${l}
 `;
         }
         default: {
-          const n4 = t3 ? `${styleText2("cyan", S_BAR)}  ` : "", l2 = r3.split(`
-`).length, s2 = x2 ? formatInstructionFooter(MULTISELECT_INSTRUCTIONS, t3) : t3 ? [styleText2("cyan", S_BAR_END)] : [], h4 = s2.join(`
+          const i4 = t3 ? `${styleText2("cyan", S_BAR)}  ` : "", l = r3.split(`
+`).length, s2 = x2 ? formatInstructionFooter(n4.output, MULTISELECT_INSTRUCTIONS, t3) : t3 ? [styleText2("cyan", S_BAR_END)] : [], h4 = s2.join(`
 `), $2 = s2.length + 1;
-          return `${r3}${n4}${limitOptions({
-            output: i4.output,
+          return `${r3}${i4}${limitOptions({
+            output: n4.output,
             options: this.options,
             cursor: this.cursor,
-            maxItems: i4.maxItems,
-            columnPadding: n4.length,
-            rowPadding: l2 + $2,
+            maxItems: n4.maxItems,
+            columnPadding: i4.length,
+            rowPadding: l + $2,
             style: g
           }).join(`
-${n4}`)}
+${i4}`)}
 ${h4}
 `;
         }
@@ -14484,18 +14516,18 @@ var log = {
     symbol: e2 = styleText2("gray", S_BAR),
     secondarySymbol: r3 = styleText2("gray", S_BAR),
     output: m3 = process.stdout,
-    spacing: l2 = 1,
-    withGuide: c4
+    spacing: l = 1,
+    withGuide: c5
   } = {}) => {
-    const t3 = [], o2 = c4 ?? settings.withGuide, f3 = o2 ? r3 : "", O = o2 ? `${e2}  ` : "", u4 = o2 ? `${r3}  ` : "";
-    for (let i4 = 0; i4 < l2; i4++)
+    const t3 = [], o2 = c5 ?? settings.withGuide, f3 = o2 ? r3 : "", O = o2 ? `${e2}  ` : "", u4 = o2 ? `${r3}  ` : "";
+    for (let i4 = 0; i4 < l; i4++)
       t3.push(f3);
     const g = Array.isArray(s2) ? s2 : s2.split(`
 `);
     if (g.length > 0) {
-      const [i4, ...y2] = g;
+      const [i4, ...y] = g;
       i4.length > 0 ? t3.push(`${O}${i4}`) : t3.push(o2 ? e2 : "");
-      for (const p of y2)
+      for (const p of y)
         p.length > 0 ? t3.push(`${u4}${p}`) : t3.push(o2 ? r3 : "");
     }
     m3.write(`${t3.join(`
@@ -14540,83 +14572,102 @@ ${styleText2("gray", S_BAR_END)}  ` : "";
 
 `);
 };
-var W = (l2) => styleText2("magenta", l2);
+var Y = 3e4;
+var Z = (c5) => styleText2("magenta", c5);
 var spinner = ({
-  indicator: l2 = "dots",
-  onCancel: h4,
+  indicator: c5 = "dots",
+  onCancel: b,
   output: n4 = process.stdout,
-  cancelMessage: G,
-  errorMessage: O,
-  frames: E = unicode ? ["\u25D2", "\u25D0", "\u25D3", "\u25D1"] : ["\u2022", "o", "O", "0"],
-  delay: F2 = unicode ? 80 : 120,
-  signal: m3,
-  ...I2
+  cancelMessage: _,
+  errorMessage: C2,
+  frames: M = unicode ? ["\u25D2", "\u25D0", "\u25D3", "\u25D1"] : ["\u2022", "o", "O", "0"],
+  delay: O = unicode ? 80 : 120,
+  signal: g,
+  ...E
 } = {}) => {
-  const u4 = isCI();
-  let M, T, d = false, S2 = false, s2 = "", p, w = performance.now();
-  const x2 = getColumns(n4), k = I2?.styleFrame ?? W, g = (e2) => {
-    const r3 = e2 > 1 ? O ?? settings.messages.error : G ?? settings.messages.cancel;
-    S2 = e2 === 1, d && (a3(r3, e2), S2 && typeof h4 == "function" && h4());
-  }, f3 = () => g(2), i4 = () => g(1), A2 = () => {
-    process.on("uncaughtExceptionMonitor", f3), process.on("unhandledRejection", f3), process.on("SIGINT", i4), process.on("SIGTERM", i4), process.on("exit", g), m3 && m3.addEventListener("abort", i4);
-  }, H = () => {
-    process.removeListener("uncaughtExceptionMonitor", f3), process.removeListener("unhandledRejection", f3), process.removeListener("SIGINT", i4), process.removeListener("SIGTERM", i4), process.removeListener("exit", g), m3 && m3.removeEventListener("abort", i4);
-  }, y2 = () => {
-    if (p === void 0) return;
+  const u4 = isCI(), h4 = isAccessible(E.accessible);
+  let x2, I, p = false, l = false, r3 = "", v, w = performance.now();
+  const y = getColumns(n4), F2 = E?.styleFrame ?? Z, S2 = (e2) => {
+    const s2 = e2 > 1 ? C2 ?? settings.messages.error : _ ?? settings.messages.cancel;
+    l = e2 === 1, p && (m3(s2, e2), l && typeof b == "function" && b());
+  }, $2 = () => S2(2), a3 = () => S2(1), H = () => {
+    process.on("uncaughtExceptionMonitor", $2), process.on("unhandledRejection", $2), process.on("SIGINT", a3), process.on("SIGTERM", a3), process.on("exit", S2), g && g.addEventListener("abort", a3);
+  }, B = () => {
+    process.removeListener("uncaughtExceptionMonitor", $2), process.removeListener("unhandledRejection", $2), process.removeListener("SIGINT", a3), process.removeListener("SIGTERM", a3), process.removeListener("exit", S2), g && g.removeEventListener("abort", a3);
+  }, R2 = () => {
+    if (v === void 0) return;
     u4 && n4.write(`
 `);
-    const r3 = wrapAnsi(p, x2, {
+    const s2 = wrapAnsi(v, y, {
       hard: true,
       trim: false
     }).split(`
 `);
-    r3.length > 1 && n4.write(import_sisteransi2.cursor.up(r3.length - 1)), n4.write(import_sisteransi2.cursor.to(0)), n4.write(import_sisteransi2.erase.down());
-  }, C = (e2) => e2.replace(/\.+$/, ""), _ = (e2) => {
-    const r3 = (performance.now() - e2) / 1e3, t3 = Math.floor(r3 / 60), o2 = Math.floor(r3 % 60);
-    return t3 > 0 ? `[${t3}m ${o2}s]` : `[${o2}s]`;
-  }, N = I2.withGuide ?? settings.withGuide, P = (e2 = "") => {
-    d = true, M = block({ output: n4 }), s2 = C(e2), w = performance.now(), N && n4.write(`${styleText2("gray", S_BAR)}
+    s2.length > 1 && n4.write(cursor.up(s2.length - 1)), n4.write(cursor.to(0)), n4.write(erase.down());
+  }, L = (e2) => e2.replace(/\.+$/, ""), T = (e2) => {
+    const s2 = (performance.now() - e2) / 1e3, i4 = Math.floor(s2 / 60), t3 = Math.floor(s2 % 60);
+    return i4 > 0 ? `[${i4}m ${t3}s]` : `[${t3}s]`;
+  }, N = E.withGuide ?? settings.withGuide, P = (e2 = "") => {
+    if (p = true, l = false, r3 = L(e2), w = performance.now(), H(), h4) {
+      r3 !== "" && n4.write(`${r3}
+`), I = setInterval(() => {
+        n4.write(r3 === "" ? `still working
+` : `still working: ${r3}
 `);
-    let r3 = 0, t3 = 0;
-    A2(), T = setInterval(() => {
-      if (u4 && s2 === p)
+      }, Y);
+      return;
+    }
+    x2 = block({ output: n4 }), N && n4.write(`${styleText2("gray", S_BAR)}
+`);
+    let s2 = 0, i4 = 0;
+    I = setInterval(() => {
+      if (u4 && r3 === v)
         return;
-      y2(), p = s2;
-      const o2 = k(E[r3]);
-      let v;
+      R2(), v = r3;
+      const t3 = F2(M[s2]);
+      let o2;
       if (u4)
-        v = `${o2}  ${s2}...`;
-      else if (l2 === "timer")
-        v = `${o2}  ${s2} ${_(w)}`;
+        o2 = `${t3}  ${r3}...`;
+      else if (c5 === "timer")
+        o2 = `${t3}  ${r3} ${T(w)}`;
       else {
-        const B = ".".repeat(Math.floor(t3)).slice(0, 3);
-        v = `${o2}  ${s2}${B}`;
+        const j = ".".repeat(Math.floor(i4)).slice(0, 3);
+        o2 = `${t3}  ${r3}${j}`;
       }
-      const j = wrapAnsi(v, x2, {
+      const D = wrapAnsi(o2, y, {
         hard: true,
         trim: false
       });
-      n4.write(j), r3 = r3 + 1 < E.length ? r3 + 1 : 0, t3 = t3 < 4 ? t3 + 0.125 : 0;
-    }, F2);
-  }, a3 = (e2 = "", r3 = 0, t3 = false) => {
-    if (!d) return;
-    d = false, clearInterval(T), y2();
-    const o2 = r3 === 0 ? styleText2("green", S_STEP_SUBMIT) : r3 === 1 ? styleText2("red", S_STEP_CANCEL) : styleText2("red", S_STEP_ERROR);
-    s2 = e2 ?? s2, t3 || (l2 === "timer" ? n4.write(`${o2}  ${s2} ${_(w)}
-`) : n4.write(`${o2}  ${s2}
-`)), H(), M();
+      n4.write(D), s2 = s2 + 1 < M.length ? s2 + 1 : 0, i4 = i4 < 4 ? i4 + 0.125 : 0;
+    }, O);
+  }, m3 = (e2 = "", s2 = 0, i4 = false) => {
+    if (p) {
+      if (p = false, l = s2 === 1, clearInterval(I), h4 || R2(), r3 = e2 ?? r3, !i4)
+        if (h4) {
+          const t3 = s2 === 1 ? _ ?? settings.messages.cancel : s2 === 2 ? C2 ?? settings.messages.error : "Done", o2 = r3 || t3;
+          c5 === "timer" ? n4.write(`${o2} ${T(w)}
+`) : n4.write(`${o2}
+`);
+        } else {
+          const t3 = s2 === 0 ? styleText2("green", S_STEP_SUBMIT) : s2 === 1 ? styleText2("red", S_STEP_CANCEL) : styleText2("red", S_STEP_ERROR);
+          c5 === "timer" ? n4.write(`${t3}  ${r3} ${T(w)}
+`) : n4.write(`${t3}  ${r3}
+`);
+        }
+      B(), x2?.();
+    }
   };
   return {
     start: P,
-    stop: (e2 = "") => a3(e2, 0),
+    stop: (e2 = "") => m3(e2, 0),
     message: (e2 = "") => {
-      s2 = C(e2 ?? s2);
+      r3 = L(e2 ?? r3);
     },
-    cancel: (e2 = "") => a3(e2, 1),
-    error: (e2 = "") => a3(e2, 2),
-    clear: () => a3("", 0, true),
+    cancel: (e2 = "") => m3(e2, 1),
+    error: (e2 = "") => m3(e2, 2),
+    clear: () => m3("", 0, true),
     get isCancelled() {
-      return S2;
+      return l;
     }
   };
 };
@@ -14629,7 +14680,7 @@ var SELECT_INSTRUCTIONS = [
   `${styleText2("dim", "\u2191/\u2193")} to navigate`,
   `${styleText2("dim", "Enter:")} confirm`
 ];
-var c3 = (t3, o2) => t3.includes(`
+var c4 = (t3, o2) => t3.includes(`
 `) ? t3.split(`
 `).map((d) => o2(d)).join(`
 `) : o2(t3);
@@ -14640,15 +14691,15 @@ var select = (t3) => {
     const s2 = n4.label ?? String(n4.value);
     switch (m3) {
       case "disabled":
-        return `${styleText2("gray", S_RADIO_INACTIVE)} ${c3(s2, (i4) => styleText2("gray", i4))}${n4.hint ? ` ${styleText2("dim", `(${n4.hint ?? "disabled"})`)}` : ""}`;
+        return `${styleText2("gray", S_RADIO_INACTIVE)} ${c4(s2, (i4) => styleText2("gray", i4))}${n4.hint ? ` ${styleText2("dim", `(${n4.hint ?? "disabled"})`)}` : ""}`;
       case "selected":
-        return `${c3(s2, (i4) => styleText2("dim", i4))}`;
+        return `${c4(s2, (i4) => styleText2("dim", i4))}`;
       case "active":
         return `${styleText2("green", S_RADIO_ACTIVE)} ${s2}${n4.hint ? ` ${styleText2("dim", `(${n4.hint})`)}` : ""}`;
       case "cancelled":
-        return `${c3(s2, (i4) => styleText2(["strikethrough", "dim"], i4))}`;
+        return `${c4(s2, (i4) => styleText2(["strikethrough", "dim"], i4))}`;
       default:
-        return `${styleText2("dim", S_RADIO_INACTIVE)} ${c3(s2, (i4) => styleText2("dim", i4))}`;
+        return `${styleText2("dim", S_RADIO_INACTIVE)} ${c4(s2, (i4) => styleText2("dim", i4))}`;
     }
   }, d = t3.showInstructions ?? true;
   return new n$1({
@@ -14686,7 +14737,7 @@ ${styleText2("gray", S_BAR)}` : ""}`;
         }
         default: {
           const r3 = n4 ? `${styleText2("cyan", S_BAR)}  ` : "", a3 = u4.split(`
-`).length, p = d ? formatInstructionFooter(SELECT_INSTRUCTIONS, n4) : n4 ? [styleText2("cyan", S_BAR_END)] : [], f3 = p.join(`
+`).length, p = d ? formatInstructionFooter(t3.output, SELECT_INSTRUCTIONS, n4) : n4 ? [styleText2("cyan", S_BAR_END)] : [], f3 = p.join(`
 `), b = p.length + 1;
           return `${u4}${r3}${limitOptions({
             output: t3.output,
@@ -14715,7 +14766,7 @@ var text = (t3) => new n3({
   signal: t3.signal,
   input: t3.input,
   render() {
-    const r3 = t3?.withGuide ?? settings.withGuide, l2 = `${`${r3 ? `${styleText2("gray", S_BAR)}
+    const r3 = t3?.withGuide ?? settings.withGuide, l = `${`${r3 ? `${styleText2("gray", S_BAR)}
 ` : ""}${symbol(this.state)}  `}${t3.message}
 `, d = t3.placeholder && t3.placeholder.length > 0 ? (
       // biome-ignore lint/style/noNonNullAssertion: guarded by placeholder.length > 0
@@ -14723,30 +14774,30 @@ var text = (t3) => new n3({
     ) : styleText2(["inverse", "hidden"], "_"), o2 = this.userInput ? this.userInputWithCursor : d, s2 = this.value ?? "";
     switch (this.state) {
       case "validating": {
-        const n4 = r3 ? `${styleText2("cyan", S_BAR)}  ` : "", i4 = r3 ? styleText2("cyan", S_BAR_END) : "", c4 = styleText2("dim", o2), $2 = styleText2("dim", "Validating...");
-        return `${l2}${n4}${c4}
+        const n4 = r3 ? `${styleText2("cyan", S_BAR)}  ` : "", i4 = r3 ? styleText2("cyan", S_BAR_END) : "", c5 = styleText2("dim", o2), $2 = styleText2("dim", "Validating...");
+        return `${l}${n4}${c5}
 ${i4}  ${$2}
 `;
       }
       case "error": {
-        const n4 = this.error ? `  ${styleText2("yellow", this.error)}` : "", i4 = r3 ? `${styleText2("yellow", S_BAR)}  ` : "", c4 = r3 ? styleText2("yellow", S_BAR_END) : "";
-        return `${l2.trim()}
+        const n4 = this.error ? `  ${styleText2("yellow", this.error)}` : "", i4 = r3 ? `${styleText2("yellow", S_BAR)}  ` : "", c5 = r3 ? styleText2("yellow", S_BAR_END) : "";
+        return `${l.trim()}
 ${i4}${o2}
-${c4}${n4}
+${c5}${n4}
 `;
       }
       case "submit": {
         const n4 = s2 ? `${r3 ? "  " : ""}${styleText2("dim", s2)}` : "", i4 = r3 ? styleText2("gray", S_BAR) : "";
-        return `${l2}${i4}${n4}`;
+        return `${l}${i4}${n4}`;
       }
       case "cancel": {
         const n4 = s2 ? `  ${styleText2(["strikethrough", "dim"], s2)}` : "", i4 = r3 ? styleText2("gray", S_BAR) : "";
-        return `${l2}${i4}${n4}${s2.trim() ? `
+        return `${l}${i4}${n4}${s2.trim() ? `
 ${i4}` : ""}`;
       }
       default: {
         const n4 = r3 ? `${styleText2("cyan", S_BAR)}  ` : "", i4 = r3 ? styleText2("cyan", S_BAR_END) : "";
-        return `${l2}${n4}${o2}
+        return `${l}${n4}${o2}
 ${i4}
 `;
       }
@@ -17400,11 +17451,15 @@ var warning = yellow(_isUnicodeSupported ? "\u26A0" : "\u203C");
 var error = red(_isUnicodeSupported ? "\u2716" : "\xD7");
 
 // node_modules/ansi-regex/index.js
+var ST = String.raw`(?:\u001B\u005C|\u009C)`;
+var stringControls = String.raw`\u0018\u001A\u001B\u0080-\u009F`;
+var osc = String.raw`(?:\u001B\]|\u009D)[^\u0007${stringControls}]*(?:\u0007|${ST})`;
+var controlString = String.raw`(?:\u001B[PX^_k]|[\u0090\u0098\u009E\u009F])[^${stringControls}]*${ST}`;
+var linuxPalette = String.raw`\u001B\](?:P[\dA-Fa-f]{7}|R)(?:\u0007|${ST})?`;
+var csi = String.raw`(?:\u001B\[|\u009B)[\u0030-\u003F]*[\u0020-\u002F]*[\u0040-\u007E]`;
+var escape = String.raw`\u001B(?:[\u0020-\u002F]+[\u0030-\u007E]|[\dA-PR-TZcf-oq-uy=><~|}])`;
+var pattern = `${linuxPalette}|${osc}|${controlString}|${csi}|${escape}`;
 function ansiRegex({ onlyFirst = false } = {}) {
-  const ST = "(?:\\u0007|\\u001B\\u005C|\\u009C)";
-  const osc = `(?:\\u001B\\][^\\u0007\\u001B\\u009C]*${ST})`;
-  const csi = "[\\u001B\\u009B][[\\]()#;?]*(?:\\d{1,4}(?:[;:]\\d{0,4})*)?[\\dA-PR-TZcf-nq-uy=><~]";
-  const pattern = `${osc}|${csi}`;
   return new RegExp(pattern, onlyFirst ? void 0 : "g");
 }
 
@@ -17505,7 +17560,7 @@ function eastAsianWidth(codePoint, { ambiguousAsWide = false } = {}) {
 }
 
 // node_modules/string-width/index.js
-var segmenter = new Intl.Segmenter();
+var segmenter2 = new Intl.Segmenter();
 var visibleCharacterRegex = new RegExp("[^\\p{Default_Ignorable_Code_Point}\\p{Control}\\p{Format}\\p{Nonspacing_Mark}\\p{Enclosing_Mark}\\p{Surrogate}]", "v");
 var spacingMarkRegex = new RegExp("\\p{Spacing_Mark}", "v");
 var rgiEmojiRegex = new RegExp("^\\p{RGI_Emoji}$", "v");
@@ -17606,7 +17661,7 @@ function stringWidth(input, options = {}) {
   }
   let width = 0;
   const eastAsianWidthOptions = { ambiguousAsWide: !ambiguousIsNarrow };
-  for (const { segment } of segmenter.segment(string)) {
+  for (const { segment } of segmenter2.segment(string)) {
     const visibleSegment = baseVisible(segment);
     if (visibleSegment === void 0) {
       continue;

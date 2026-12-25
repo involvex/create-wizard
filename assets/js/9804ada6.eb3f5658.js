@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkdocs=self.webpackChunkdocs||[]).push([["6559"],{728(e){e.exports=JSON.parse('{"tags":[{"label":"release","permalink":"/create-wizard/changelog/tags/release","count":12}]}')}}]);
